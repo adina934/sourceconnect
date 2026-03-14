@@ -1,0 +1,1336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SourceConnect | Media Networking Platform</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* CSS Variables */
+        :root {
+            --bg-color: #F7F8FA;
+            --primary-color: #2563EB;
+            --primary-hover: #1d4ed8;
+            --secondary-color: #1E293B;
+            --accent-color: #F59E0B;
+            --text-main: #111827;
+            --text-muted: #64748B;
+            --card-bg: #FFFFFF;
+            --border-color: #E2E8F0;
+            --shadow-sm: 0 1px 3px rgba(0,0,0,0.1);
+            --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -1px rgba(0,0,0,0.06);
+            --shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.1), 0 4px 6px -2px rgba(0,0,0,0.05);
+            --transition: all 0.3s ease;
+        }
+
+        /* Reset & Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 80px; /* For sticky navbar */
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        h1, h2, h3, h4 {
+            color: var(--secondary-color);
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto 3rem;
+            font-size: 1.1rem;
+        }
+
+        section {
+            padding: 5rem 0;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-block;
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-hover);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--primary-color);
+            border: 2px solid var(--primary-color);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        /* Navbar */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: var(--shadow-sm);
+            z-index: 1000;
+            transition: var(--transition);
+        }
+
+        .navbar .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 80px;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--primary-color);
+        }
+
+        .logo span {
+            color: var(--secondary-color);
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            font-weight: 500;
+            color: var(--text-muted);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+
+        .hamburger {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--secondary-color);
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 90vh;
+            min-height: 600px;
+            display: flex;
+            align-items: center;
+            padding-top: 80px; /* Offset for navbar */
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            margin-bottom: 2.5rem;
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .hero-visual {
+            position: relative;
+            height: 400px;
+            background: linear-gradient(135deg, #e0e7ff 0%, #dbeafe 100%);
+            border-radius: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: var(--shadow-lg);
+            overflow: hidden;
+        }
+
+        /* Abstract UI Mockup in Hero */
+        .abstract-ui {
+            width: 80%;
+            height: 70%;
+            background: var(--card-bg);
+            border-radius: 12px;
+            box-shadow: var(--shadow-md);
+            display: flex;
+            flex-direction: column;
+            padding: 20px;
+            gap: 15px;
+        }
+        
+        .ui-header {
+            width: 100%;
+            height: 20px;
+            background: #f1f5f9;
+            border-radius: 4px;
+        }
+        
+        .ui-row {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .ui-box {
+            height: 60px;
+            background: #e2e8f0;
+            border-radius: 8px;
+            flex: 1;
+        }
+        
+        .ui-box.accent {
+            background: var(--primary-color);
+            opacity: 0.8;
+        }
+
+        /* How It Works */
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+
+        .step-card {
+            background: var(--card-bg);
+            padding: 2.5rem 2rem;
+            border-radius: 16px;
+            text-align: center;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+            border: 1px solid var(--border-color);
+        }
+
+        .step-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .step-icon {
+            width: 70px;
+            height: 70px;
+            background-color: #eff6ff;
+            color: var(--primary-color);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.8rem;
+            margin: 0 auto 1.5rem;
+        }
+
+        .step-card h3 {
+            margin-bottom: 1rem;
+        }
+
+        .step-card p {
+            color: var(--text-muted);
+        }
+
+        /* Story Requests */
+        .requests-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .request-card {
+            background: var(--card-bg);
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border-color);
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .request-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-md);
+            border-color: var(--primary-color);
+        }
+
+        .tag {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            background-color: #fef3c7;
+            color: #d97706;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            align-self: flex-start;
+        }
+
+        .request-title {
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+        }
+
+        .request-meta {
+            margin-bottom: 1.5rem;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .request-meta i {
+            width: 20px;
+            color: var(--primary-color);
+        }
+
+        .request-card .btn {
+            margin-top: auto;
+            text-align: center;
+        }
+
+        /* Journalist Directory */
+        .filters {
+            background: var(--card-bg);
+            padding: 1.5rem;
+            border-radius: 12px;
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border-color);
+            flex-wrap: wrap;
+        }
+
+        .filter-group {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .filter-group select {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            outline: none;
+            font-family: inherit;
+        }
+
+        .journalists-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .journalist-card {
+            background: var(--card-bg);
+            padding: 2rem;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border-color);
+            transition: var(--transition);
+        }
+
+        .journalist-card:hover {
+            box-shadow: var(--shadow-md);
+        }
+
+        .profile-img {
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin: 0 auto 1rem;
+            border: 3px solid #eff6ff;
+        }
+
+        .journalist-card h3 {
+            margin-bottom: 0.25rem;
+        }
+
+        .journalist-card p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .journalist-details {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+        }
+
+        /* PR Dashboard Preview */
+        .dashboard-preview {
+            background-color: var(--secondary-color);
+            color: white;
+            padding: 6rem 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .dashboard-preview .section-title,
+        .dashboard-preview .section-subtitle {
+            color: white;
+        }
+
+        .dashboard-preview .section-subtitle {
+            color: #94a3b8;
+        }
+
+        .dashboard-ui {
+            background: var(--bg-color);
+            border-radius: 16px;
+            max-width: 800px;
+            margin: 0 auto;
+            overflow: hidden;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            color: var(--text-main);
+        }
+
+        .dashboard-header {
+            background: white;
+            padding: 1.5rem;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .dashboard-body {
+            padding: 2rem;
+            background: #f8fafc;
+        }
+
+        .pitch-box {
+            background: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            border: 1px solid var(--border-color);
+        }
+
+        .pitch-box textarea {
+            width: 100%;
+            height: 150px;
+            padding: 1rem;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            margin: 1rem 0;
+            resize: none;
+            font-family: inherit;
+        }
+
+        /* Features */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+
+        .feature-card {
+            display: flex;
+            gap: 1.5rem;
+            background: var(--card-bg);
+            padding: 2rem;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+        }
+
+        .feature-icon {
+            font-size: 2rem;
+            color: var(--primary-color);
+        }
+
+        /* Stats */
+        .stats-section {
+            background-color: white;
+            border-top: 1px solid var(--border-color);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            text-align: center;
+        }
+
+        .stat-item h2 {
+            font-size: 3rem;
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-item p {
+            font-weight: 500;
+            color: var(--text-muted);
+        }
+
+        /* Pricing */
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .pricing-card {
+            background: var(--card-bg);
+            padding: 3rem 2rem;
+            border-radius: 16px;
+            text-align: center;
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow-sm);
+            position: relative;
+        }
+
+        .pricing-card.highlight {
+            border: 2px solid var(--primary-color);
+            box-shadow: var(--shadow-lg);
+            transform: scale(1.05);
+        }
+
+        .popular-badge {
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--accent-color);
+            color: white;
+            padding: 0.25rem 1rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .pricing-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .price {
+            font-size: 3rem;
+            font-weight: 800;
+            color: var(--secondary-color);
+            margin-bottom: 2rem;
+        }
+
+        .price span {
+            font-size: 1rem;
+            color: var(--text-muted);
+            font-weight: 400;
+        }
+
+        .features-list {
+            text-align: left;
+            margin-bottom: 2.5rem;
+        }
+
+        .features-list li {
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .features-list i {
+            color: #10b981;
+        }
+
+        /* Contact Section */
+        .contact-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 3rem;
+            border-radius: 16px;
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--border-color);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 1rem;
+            outline: none;
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        textarea.form-control {
+            height: 120px;
+            resize: none;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--secondary-color);
+            color: white;
+            padding: 5rem 0 2rem;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-col h4 {
+            color: white;
+            margin-bottom: 1.5rem;
+            font-size: 1.2rem;
+        }
+
+        .footer-col p {
+            color: #94a3b8;
+            margin-bottom: 1.5rem;
+            max-width: 300px;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.75rem;
+        }
+
+        .footer-links a {
+            color: #94a3b8;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: white;
+            padding-left: 5px;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .social-icons a {
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.1);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 50%;
+            transition: var(--transition);
+            color: white;
+        }
+
+        .social-icons a:hover {
+            background: var(--primary-color);
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: #94a3b8;
+            font-size: 0.9rem;
+        }
+
+        /* Animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .fade-in.appear {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Responsiveness */
+        @media (max-width: 992px) {
+            .hero-grid {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            .hero-btns {
+                justify-content: center;
+            }
+            .steps-grid, .features-grid, .pricing-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .pricing-card.highlight {
+                transform: scale(1);
+            }
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                position: absolute;
+                top: 80px;
+                left: -100%;
+                width: 100%;
+                background: white;
+                flex-direction: column;
+                align-items: center;
+                padding: 2rem 0;
+                box-shadow: var(--shadow-md);
+                transition: var(--transition);
+            }
+            .nav-links.active {
+                left: 0;
+            }
+            .hamburger {
+                display: block;
+            }
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+            .steps-grid, .features-grid, .pricing-grid {
+                grid-template-columns: 1fr;
+            }
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+            .filters {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar" id="navbar">
+        <div class="container">
+            <a href="#" class="logo">Source<span>Connect</span></a>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#journalists">Journalists</a></li>
+                <li><a href="#requests">Story Requests</a></li>
+                <li><a href="#how-it-works">How It Works</a></li>
+                <li><a href="#pricing">Pricing</a></li>
+                <li><a href="#login" style="font-weight: 600;">Login</a></li>
+                <li><a href="#join" class="btn btn-primary" style="color: white;">Join Platform</a></li>
+            </ul>
+            <div class="hamburger" id="hamburger">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </nav>
+
+    <section class="hero" id="home">
+        <div class="container hero-grid">
+            <div class="hero-content fade-in">
+                <h1>Where Journalists Find Sources and PR Pros Find Stories</h1>
+                <p>A media networking platform that makes it easier for journalists to discover credible sources and for PR professionals to pitch relevant stories directly.</p>
+                <div class="hero-btns">
+                    <a href="#requests" class="btn btn-primary">Join as Journalist</a>
+                    <a href="#dashboard" class="btn btn-outline">Join as PR Professional</a>
+                </div>
+            </div>
+            <div class="hero-visual fade-in" style="transition-delay: 0.2s;">
+                <div class="abstract-ui">
+                    <div class="ui-header"></div>
+                    <div class="ui-row">
+                        <div class="ui-box"></div>
+                        <div class="ui-box"></div>
+                    </div>
+                    <div class="ui-row">
+                        <div class="ui-box accent"></div>
+                    </div>
+                    <div class="ui-row">
+                        <div class="ui-box"></div>
+                        <div class="ui-box"></div>
+                        <div class="ui-box"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="how-it-works" class="bg-light">
+        <div class="container">
+            <h2 class="section-title fade-in">How It Works</h2>
+            <p class="section-subtitle fade-in">A seamless workflow connecting the media industry.</p>
+            
+            <div class="steps-grid">
+                <div class="step-card fade-in">
+                    <div class="step-icon"><i class="fas fa-bullhorn"></i></div>
+                    <h3>1. Post a Request</h3>
+                    <p>Journalists submit specific story requests, outlining the type of expert or source they need.</p>
+                </div>
+                <div class="step-card fade-in" style="transition-delay: 0.1s;">
+                    <div class="step-icon"><i class="fas fa-search"></i></div>
+                    <h3>2. Discover Opportunities</h3>
+                    <p>PR professionals browse real-time requests categorized by beat, publication, and deadline.</p>
+                </div>
+                <div class="step-card fade-in" style="transition-delay: 0.2s;">
+                    <div class="step-icon"><i class="fas fa-paper-plane"></i></div>
+                    <h3>3. Send the Pitch</h3>
+                    <p>PR pros send tailored, direct pitches through our platform, leading to successful placements.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="requests">
+        <div class="container">
+            <h2 class="section-title fade-in">Live Story Requests</h2>
+            <p class="section-subtitle fade-in">Recent opportunities posted by verified journalists.</p>
+            
+            <div class="requests-grid">
+                <div class="request-card fade-in">
+                    <span class="tag">Finance & Tech</span>
+                    <h3 class="request-title">Looking for fintech founders to comment on digital payments growth in India</h3>
+                    <div class="request-meta">
+                        <span><i class="fas fa-user"></i> Sarah Jenkins</span>
+                        <span><i class="fas fa-newspaper"></i> The Global Times</span>
+                        <span><i class="fas fa-clock"></i> Deadline: Oct 25, 5:00 PM</span>
+                    </div>
+                    <button class="btn btn-outline w-100">Send Pitch</button>
+                </div>
+                <div class="request-card fade-in" style="transition-delay: 0.1s;">
+                    <span class="tag" style="background: #dcfce7; color: #15803d;">Health & Wellness</span>
+                    <h3 class="request-title">Dietitians needed: What are the hidden sugars in "healthy" snacks?</h3>
+                    <div class="request-meta">
+                        <span><i class="fas fa-user"></i> Michael Chen</span>
+                        <span><i class="fas fa-newspaper"></i> Wellness Weekly</span>
+                        <span><i class="fas fa-clock"></i> Deadline: Oct 26, 12:00 PM</span>
+                    </div>
+                    <button class="btn btn-outline w-100">Send Pitch</button>
+                </div>
+                <div class="request-card fade-in" style="transition-delay: 0.2s;">
+                    <span class="tag" style="background: #e0e7ff; color: #4338ca;">Startups</span>
+                    <h3 class="request-title">Need quotes from female founders on securing series A funding in 2024</h3>
+                    <div class="request-meta">
+                        <span><i class="fas fa-user"></i> Elena Rodriguez</span>
+                        <span><i class="fas fa-newspaper"></i> TechInsider</span>
+                        <span><i class="fas fa-clock"></i> Deadline: Oct 24, 9:00 AM</span>
+                    </div>
+                    <button class="btn btn-outline w-100">Send Pitch</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="journalists" style="background: white;">
+        <div class="container">
+            <h2 class="section-title fade-in">Journalist Directory</h2>
+            <p class="section-subtitle fade-in">Connect with top tier reporters and editors.</p>
+            
+            <div class="filters fade-in">
+                <div class="filter-group">
+                    <select id="beat-filter">
+                        <option value="all">All Beats</option>
+                        <option value="tech">Technology</option>
+                        <option value="finance">Finance</option>
+                        <option value="health">Healthcare</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <select id="location-filter">
+                        <option value="all">All Locations</option>
+                        <option value="us">United States</option>
+                        <option value="uk">United Kingdom</option>
+                        <option value="india">India</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <button class="btn btn-primary" style="width: 100%; padding: 0.75rem;" onclick="applyFilters()">Filter Profiles</button>
+                </div>
+            </div>
+
+            <div class="journalists-grid" id="journalist-grid">
+                <div class="journalist-card fade-in" data-beat="tech" data-location="us">
+                    <img src="https://i.pravatar.cc/150?img=47" alt="Profile" class="profile-img">
+                    <h3>Alex Rivera</h3>
+                    <p>Senior Tech Reporter</p>
+                    <div class="journalist-details">
+                        <span><i class="fas fa-newspaper"></i> TechCrunch</span>
+                        <span><i class="fas fa-map-marker-alt"></i> SF, USA</span>
+                    </div>
+                    <button class="btn btn-outline" style="width: 100%; padding: 0.5rem;">View Profile</button>
+                </div>
+                <div class="journalist-card fade-in" data-beat="finance" data-location="uk">
+                    <img src="https://i.pravatar.cc/150?img=32" alt="Profile" class="profile-img">
+                    <h3>Emma Watson</h3>
+                    <p>Markets Editor</p>
+                    <div class="journalist-details">
+                        <span><i class="fas fa-newspaper"></i> Financial Times</span>
+                        <span><i class="fas fa-map-marker-alt"></i> London, UK</span>
+                    </div>
+                    <button class="btn btn-outline" style="width: 100%; padding: 0.5rem;">View Profile</button>
+                </div>
+                <div class="journalist-card fade-in" data-beat="health" data-location="india">
+                    <img src="https://i.pravatar.cc/150?img=12" alt="Profile" class="profile-img">
+                    <h3>Raj Patel</h3>
+                    <p>Healthcare Correspondent</p>
+                    <div class="journalist-details">
+                        <span><i class="fas fa-newspaper"></i> The Hindu</span>
+                        <span><i class="fas fa-map-marker-alt"></i> Mumbai, IND</span>
+                    </div>
+                    <button class="btn btn-outline" style="width: 100%; padding: 0.5rem;">View Profile</button>
+                </div>
+                <div class="journalist-card fade-in" data-beat="tech" data-location="uk">
+                    <img src="https://i.pravatar.cc/150?img=5" alt="Profile" class="profile-img">
+                    <h3>David Smith</h3>
+                    <p>AI & Software Writer</p>
+                    <div class="journalist-details">
+                        <span><i class="fas fa-newspaper"></i> Wired UK</span>
+                        <span><i class="fas fa-map-marker-alt"></i> London, UK</span>
+                    </div>
+                    <button class="btn btn-outline" style="width: 100%; padding: 0.5rem;">View Profile</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="dashboard" class="dashboard-preview">
+        <div class="container">
+            <h2 class="section-title fade-in">Built for PR Professionals</h2>
+            <p class="section-subtitle fade-in">Experience a pitching workflow designed for high conversion rates.</p>
+            
+            <div class="dashboard-ui fade-in">
+                <div class="dashboard-header">
+                    <i class="fas fa-arrow-left" style="color: var(--text-muted); cursor: pointer;"></i>
+                    <h3 style="margin: 0; font-size: 1.1rem; color: var(--text-main);">Pitching: Alex Rivera</h3>
+                </div>
+                <div class="dashboard-body">
+                    <div style="margin-bottom: 1.5rem;">
+                        <span class="tag" style="margin-bottom: 0.5rem;">Tech Request</span>
+                        <h4 style="font-size: 1.1rem; margin-bottom: 0.5rem;">Looking for experts on the ethics of AI in recruitment</h4>
+                        <p style="color: var(--text-muted); font-size: 0.9rem;">Deadline: Tomorrow, 2:00 PM EST</p>
+                    </div>
+                    
+                    <div class="pitch-box">
+                        <label style="font-weight: 600; font-size: 0.9rem;">Your Pitch</label>
+                        <textarea placeholder="Hi Alex, I represent a founder who just built an AI auditing tool for HR departments..."></textarea>
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <span style="font-size: 0.8rem; color: var(--text-muted);">Max 250 words</span>
+                            <button class="btn btn-primary" style="padding: 0.5rem 1.5rem;">Submit Pitch <i class="fas fa-paper-plane" style="margin-left: 5px;"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="features">
+        <div class="container">
+            <h2 class="section-title fade-in">Platform Features</h2>
+            <p class="section-subtitle fade-in">Everything you need to build meaningful media relationships.</p>
+            
+            <div class="features-grid">
+                <div class="feature-card fade-in">
+                    <div class="feature-icon"><i class="fas fa-check-circle"></i></div>
+                    <div>
+                        <h3>Verified Profiles</h3>
+                        <p style="color: var(--text-muted); font-size: 0.9rem; margin-top: 0.5rem;">Every journalist on our platform is vetted to ensure high-quality, authentic requests.</p>
+                    </div>
+                </div>
+                <div class="feature-card fade-in" style="transition-delay: 0.1s;">
+                    <div class="feature-icon"><i class="fas fa-list-alt"></i></div>
+                    <div>
+                        <h3>Story Request Board</h3>
+                        <p style="color: var(--text-muted); font-size: 0.9rem; margin-top: 0.5rem;">A real-time, searchable feed of opportunities matching your clients' expertise.</p>
+                    </div>
+                </div>
+                <div class="feature-card fade-in" style="transition-delay: 0.2s;">
+                    <div class="feature-icon"><i class="fas fa-bolt"></i></div>
+                    <div>
+                        <h3>Direct Pitching</h3>
+                        <p style="color: var(--text-muted); font-size: 0.9rem; margin-top: 0.5rem;">Send targeted pitches securely through our platform, avoiding cluttered inboxes.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="stats-section">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-item fade-in">
+                    <h2 class="counter" data-target="2500">0</h2>
+                    <p>Journalists Registered</p>
+                </div>
+                <div class="stat-item fade-in" style="transition-delay: 0.1s;">
+                    <h2 class="counter" data-target="4800">0</h2>
+                    <p>PR Professionals</p>
+                </div>
+                <div class="stat-item fade-in" style="transition-delay: 0.2s;">
+                    <h2 class="counter" data-target="15000">0</h2>
+                    <p>Story Requests Posted</p>
+                </div>
+                <div class="stat-item fade-in" style="transition-delay: 0.3s;">
+                    <h2 class="counter" data-target="8500">0</h2>
+                    <p>Successful Pitches</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="pricing">
+        <div class="container">
+            <h2 class="section-title fade-in">Simple, Transparent Pricing</h2>
+            <p class="section-subtitle fade-in">Choose the plan that fits your role in the media ecosystem.</p>
+            
+            <div class="pricing-grid">
+                <div class="pricing-card fade-in">
+                    <h3>Journalist Plan</h3>
+                    <div class="price">Free<span> / forever</span></div>
+                    <ul class="features-list">
+                        <li><i class="fas fa-check"></i> Post unlimited story requests</li>
+                        <li><i class="fas fa-check"></i> Discover expert sources</li>
+                        <li><i class="fas fa-check"></i> Receive organized pitches</li>
+                        <li><i class="fas fa-check"></i> Vetted PR network</li>
+                    </ul>
+                    <button class="btn btn-outline" style="width: 100%;">Join as Journalist</button>
+                </div>
+                
+                <div class="pricing-card highlight fade-in" style="transition-delay: 0.1s;">
+                    <div class="popular-badge">Most Popular</div>
+                    <h3>PR Professional Plan</h3>
+                    <div class="price">$29<span> / month</span></div>
+                    <ul class="features-list">
+                        <li><i class="fas fa-check"></i> Search full journalist directory</li>
+                        <li><i class="fas fa-check"></i> View real-time story requests</li>
+                        <li><i class="fas fa-check"></i> Send up to 50 pitches/mo</li>
+                        <li><i class="fas fa-check"></i> Pitch tracking & analytics</li>
+                    </ul>
+                    <button class="btn btn-primary" style="width: 100%;">Start 14-Day Free Trial</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" style="background: white;">
+        <div class="container">
+            <h2 class="section-title fade-in">Get In Touch</h2>
+            <p class="section-subtitle fade-in">Have questions? Our team is here to help you get started.</p>
+            
+            <div class="contact-container fade-in">
+                <form id="contact-form">
+                    <div class="form-group">
+                        <label for="name">Full Name</label>
+                        <input type="text" id="name" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Work Email</label>
+                        <input type="email" id="email" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="role">Your Role</label>
+                        <select id="role" class="form-control" required>
+                            <option value="">Select your role...</option>
+                            <option value="journalist">Journalist / Editor</option>
+                            <option value="pr">PR Professional / Agency</option>
+                            <option value="expert">Subject Matter Expert</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Message</label>
+                        <textarea id="message" class="form-control" required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <a href="#" class="logo" style="color: white; display: inline-block; margin-bottom: 1rem;">Source<span style="color: var(--accent-color);">Connect</span></a>
+                    <p>The premier media networking platform connecting the world's leading journalists with top PR professionals and expert sources.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Product</h4>
+                    <ul class="footer-links">
+                        <li><a href="#how-it-works">How it works</a></li>
+                        <li><a href="#requests">Story Requests</a></li>
+                        <li><a href="#journalists">Journalist Directory</a></li>
+                        <li><a href="#pricing">Pricing</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Company</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="#">Careers</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Legal</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Cookie Policy</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                &copy; 2026 SourceConnect. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            // 1. Mobile Menu Toggle
+            const hamburger = document.getElementById('hamburger');
+            const navLinks = document.getElementById('nav-links');
+            
+            hamburger.addEventListener('click', () => {
+                navLinks.classList.toggle('active');
+                if(navLinks.classList.contains('active')){
+                    hamburger.innerHTML = '<i class="fas fa-times"></i>';
+                } else {
+                    hamburger.innerHTML = '<i class="fas fa-bars"></i>';
+                }
+            });
+
+            // Close mobile menu on link click
+            document.querySelectorAll('.nav-links a').forEach(link => {
+                link.addEventListener('click', () => {
+                    navLinks.classList.remove('active');
+                    hamburger.innerHTML = '<i class="fas fa-bars"></i>';
+                });
+            });
+
+            // 2. Sticky Navbar Shadow
+            const navbar = document.getElementById('navbar');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 50) {
+                    navbar.style.boxShadow = '0 4px 6px -1px rgba(0,0,0,0.1)';
+                } else {
+                    navbar.style.boxShadow = '0 1px 3px rgba(0,0,0,0.1)';
+                }
+            });
+
+            // 3. Scroll Fade Animations (Intersection Observer)
+            const fadeElements = document.querySelectorAll('.fade-in');
+            
+            const appearOptions = {
+                threshold: 0.15,
+                rootMargin: "0px 0px -50px 0px"
+            };
+
+            const appearOnScroll = new IntersectionObserver(function(entries, observer) {
+                entries.forEach(entry => {
+                    if (!entry.isIntersecting) {
+                        return;
+                    } else {
+                        entry.target.classList.add('appear');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, appearOptions);
+
+            fadeElements.forEach(el => {
+                appearOnScroll.observe(el);
+            });
+
+            // 4. Animated Statistic Counters
+            const counters = document.querySelectorAll('.counter');
+            let hasCounted = false;
+
+            const counterObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting && !hasCounted) {
+                        counters.forEach(counter => {
+                            const updateCount = () => {
+                                const target = +counter.getAttribute('data-target');
+                                const count = +counter.innerText.replace(/,/g, '');
+                                
+                                // Lower inc to slow and higher to speed up
+                                const inc = target / 100;
+
+                                if (count < target) {
+                                    counter.innerText = Math.ceil(count + inc).toLocaleString();
+                                    setTimeout(updateCount, 20);
+                                } else {
+                                    counter.innerText = target.toLocaleString() + (target > 1000 ? '+' : '');
+                                }
+                            };
+                            updateCount();
+                        });
+                        hasCounted = true;
+                    }
+                });
+            }, { threshold: 0.5 });
+
+            const statsSection = document.querySelector('.stats-section');
+            if(statsSection) {
+                counterObserver.observe(statsSection);
+            }
+
+            // 5. Contact Form Validation Simulation
+            const contactForm = document.getElementById('contact-form');
+            if(contactForm) {
+                contactForm.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    
+                    const btn = contactForm.querySelector('button[type="submit"]');
+                    const originalText = btn.innerHTML;
+                    
+                    btn.innerHTML = '<i class="fas fa-circle-notch fa-spin"></i> Sending...';
+                    btn.style.opacity = '0.8';
+
+                    // Simulate API call delay
+                    setTimeout(() => {
+                        alert("Thank you! Your message has been sent successfully. Our team will reach out soon.");
+                        contactForm.reset();
+                        btn.innerHTML = originalText;
+                        btn.style.opacity = '1';
+                    }, 1500);
+                });
+            }
+        });
+
+        // 6. Basic Filtering System for Journalist Directory
+        function applyFilters() {
+            const beatFilter = document.getElementById('beat-filter').value;
+            const locationFilter = document.getElementById('location-filter').value;
+            const cards = document.querySelectorAll('.journalist-card');
+            
+            let visibleCount = 0;
+
+            cards.forEach(card => {
+                const cardBeat = card.getAttribute('data-beat');
+                const cardLoc = card.getAttribute('data-location');
+                
+                const matchBeat = (beatFilter === 'all' || beatFilter === cardBeat);
+                const matchLoc = (locationFilter === 'all' || locationFilter === cardLoc);
+                
+                if (matchBeat && matchLoc) {
+                    card.style.display = 'block';
+                    // Re-trigger animation cleanly
+                    card.style.opacity = '0';
+                    setTimeout(() => {
+                        card.style.transition = 'opacity 0.4s ease';
+                        card.style.opacity = '1';
+                    }, 50);
+                    visibleCount++;
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+
+            if(visibleCount === 0) {
+                // If we had a dedicated empty state container we could show it here
+                console.log("No journalists found matching the criteria.");
+            }
+        }
+    </script>
+</body>
+</html>
